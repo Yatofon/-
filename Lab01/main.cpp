@@ -4,7 +4,7 @@
 #include <chrono>
 #include <cstdint>
 #include <cstdlib>
-#include <thread>
+#include <thread> 
 
 using namespace std;
 
@@ -21,7 +21,7 @@ __declspec(noinline) uint64_t factorial(int n) {
     return r;
 }
 
-void task3() {
+void task2() {
     const int REPS = 10000000;
     volatile int n = 10;
     volatile uint64_t sink = 0;
@@ -46,7 +46,7 @@ void calc_factorials() {
     for (int i = 0; i < REPS; ++i) sink = sink + factorial(n);
 }
 
-void task4_seq() {
+void task3_seq() {
     auto start = chrono::steady_clock::now();
     calc_factorials();
     calc_factorials();
@@ -55,7 +55,7 @@ void task4_seq() {
     cout << "seq = " << chrono::duration<double>(end - start).count() << " s" << endl;
 }
 
-void task4_par() {
+void task3_par() {
     auto start = chrono::steady_clock::now();
     
     thread thread1(calc_factorials);
@@ -68,9 +68,12 @@ void task4_par() {
 }
 
 int main() {
+    cout << endl << "Task 1" << endl;
     task1();
-    task3();
-    task4_seq();
-    task4_par();
+    cout << endl << "Task 2" << endl;
+    task2();
+    cout << endl << "Task 3" << endl;
+    task3_seq();
+    task3_par();
     return 0;
 }

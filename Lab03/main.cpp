@@ -3,7 +3,7 @@
 #include <mutex>
 #include <string>
 
-int coins = 2;
+int coins = 101;
 int Bob = 0;
 int Tom = 0;
 int reserve_coins = 0;
@@ -89,7 +89,7 @@ int main(int argc, char* argv[])
         return 0;
     }
 
-    int count = 10;
+    int count = 101;
     if (argc > 1)
     {
         try

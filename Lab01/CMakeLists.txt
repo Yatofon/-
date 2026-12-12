@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.10)
+project(Lab01 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(Lab01 main.cpp)
+find_package(Threads REQUIRED)
+target_link_libraries(Lab01 PRIVATE Threads::Threads)
